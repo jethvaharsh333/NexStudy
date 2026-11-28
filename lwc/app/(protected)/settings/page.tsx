@@ -8,8 +8,9 @@ import { useCurrentUser } from "@/hooks/use-current-user";
 import { UserRole } from "@prisma/client";
 import { SettingsSchema } from "@/schemas";
 import { settings } from "@/actions/settings";
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { useTransition, useState } from "react";
+import toast from "react-hot-toast";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -38,19 +39,28 @@ const SettingsPage = () => {
     })
 
     const onSubmit = (values: z.infer<typeof SettingsSchema>) => {
+        setError(undefined);
+        setSuccess(undefined);
+
         startTransition(() => {
             settings(values)
                 .then((data) => {
                     if(data.error){
                         setError(data.error);
+                        toast.error(data.error);
                     }
 
                     if (data.success) {
                         update();
                         setSuccess(data.success);
+                        toast.success(data.success);
                     }
                 })
-                .catch(() => setError("Something went wrong!"));
+                .catch(() => {
+                    const message = "Something went wrong!";
+                    setError(message);
+                    toast.error(message);
+                });
         })
     }
 
@@ -172,9 +182,9 @@ const SettingsPage = () => {
                         </div>
                         <FormError message={error} />
                         <FormSuccess message={success} />
-                        <Button type="submit" disabled={isPending}>
+                        <SubmitButton type="submit" isPending={isPending}>
                             Save
-                        </Button>
+                        </SubmitButton>
                     </form>
                 </Form>
             </CardContent>

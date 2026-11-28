@@ -1,8 +1,5 @@
 import { ExtendedUser } from "@/next-auth";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import Image from "next/image";
-import { CldImage } from "next-cloudinary";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { FaUser } from "react-icons/fa";
 
@@ -12,7 +9,6 @@ interface UserInfoProps {
 };
 
 export const UserInfo = ({ user, label }: UserInfoProps) => {
-    console.log(user);
     return (
         <Card className="w-[600px] shadow-md">
             <CardHeader>

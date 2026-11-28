@@ -6,7 +6,7 @@ import { useCurrentUserId } from "@/hooks/use-current-user-id";
 import { formatPrice } from "@/lib/format";
 import axios from "axios";
 import { useState } from "react";
-import { Info } from "lucide-react";
+import { Info, Loader2 } from "lucide-react";
 import toast from "react-hot-toast";
 
 interface CourseEnrollButtonProps {
@@ -27,28 +27,30 @@ export const CourseEnrollButton = ({
 
             const response = await axios.post(`/api/courses/${courseId}/checkout`);
 
-            toast((t) => (
-                    <div className="flex items-start gap-3">
-                        <div className="mt-1 text-blue-600">
-                            <Info className="w-5 h-5" />
-                        </div>
-                        <div className="flex-1">
-                            <p className="font-semibold text-blue-700">Testing Mode</p>
-                            <p className="mt-1">
-                                Enter card number as: <br /><span className="font-mono text-gray-900">4242 4242 4242 4242</span>
-                            </p>
-                            <br />
-                            <p className="text-gray-600">
-                                You may enter other details anonymously.
-                            </p>
-                        </div>
-                </div>
-            ), {
-                duration: 9000,
-            });
+            // Free courses enroll immediately, so there is no test-card step.
+            if(price > 0){
+                toast((t) => (
+                        <div className="flex items-start gap-3">
+                            <div className="mt-1 text-blue-600">
+                                <Info className="w-5 h-5" />
+                            </div>
+                            <div className="flex-1">
+                                <p className="font-semibold text-blue-700">Testing Mode</p>
+                                <p className="mt-1">
+                                    Enter card number as: <br /><span className="font-mono text-gray-900">4242 4242 4242 4242</span>
+                                </p>
+                                <br />
+                                <p className="text-gray-600">
+                                    You may enter other details anonymously.
+                                </p>
+                            </div>
+                    </div>
+                ), {
+                    duration: 9000,
+                });
 
-
-            await new Promise((res) => setTimeout(res, 9000));
+                await new Promise((res) => setTimeout(res, 9000));
+            }
 
             window.location.assign(response.data.url);
         }
@@ -67,6 +69,7 @@ export const CourseEnrollButton = ({
             size="sm"
             className="w-full md:w-auto"
         >
+            {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             Enroll for {formatPrice(price)}
         </Button>
 

@@ -2,8 +2,11 @@ import NextAuth from "next-auth";
 import authConfig from "@/auth.config";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import { db } from "@/lib/db";
-import { getUserById } from "@/data/user";
+import { getUserByEmail, getUserById } from "@/data/user";
 import { UserRole } from "@prisma/client";
+import Credentials from "next-auth/providers/credentials";
+import bcrypt from "bcryptjs";
+import { LoginSchema } from "@/schemas";
 
 import { getTwoFactorConfirmationByUserId } from "@/data/two-factor-confirmation";
 import { getAccountByUserId } from "./data/account";
@@ -94,5 +97,28 @@ export const { auth, handlers, signIn, signOut, } = NextAuth({
     },
     adapter: PrismaAdapter(db),
     session: { strategy: "jwt" },
-    ...authConfig,
+    providers: [
+        ...authConfig.providers,
+        Credentials({
+            async authorize(credentials) {
+                const validatedFields = LoginSchema.safeParse(credentials);
+
+                if (validatedFields.success) {
+                    const { email, password } = validatedFields.data;
+
+                    const user = await getUserByEmail(email);
+                    if (!user || !user.password) return null;
+
+                    const passwordMatches = await bcrypt.compare(
+                        password,
+                        user.password
+                    );
+
+                    if (passwordMatches) return user;
+                }
+
+                return null;
+            }
+        }),
+    ],
 });

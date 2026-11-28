@@ -50,8 +50,9 @@ export type SingleCourse = {
     }[];
     attachments: {
         id: string;
-        title: string;
+        name: string;
         url: string;
+        publicId?: string | null;
         createdAt: Date;
         updatedAt: Date;
     }[];

@@ -1,18 +1,20 @@
-import { Header } from "@/components/auth/header";
-import { BackButton } from "@/components/auth/back-button";
-import { Card, CardFooter, CardHeader } from "@/components/ui/card";
 import { CardWrapper } from "./card-wrapper";
 import { FaExclamationTriangle } from "react-icons/fa";
 
-export const ErrorCard = () => {
+interface ErrorCardProps {
+    message?: string;
+}
+
+export const ErrorCard = ({ message = "Oops! Something went wrong!" }: ErrorCardProps) => {
     return(
-        <CardWrapper 
-            headerLabel="Oops! Something went wrong!" 
-            backButtonHref="/auth/login" 
+        <CardWrapper
+            headerLabel={message}
+            backButtonHref="/auth/login"
             backButtonLabel="Back to Login"
         >
-            <div className="w-full flex justify-center items-center">
+            <div className="w-full flex flex-col justify-center items-center gap-3 text-center">
                 <FaExclamationTriangle className="text-destructive" />
+                <p className="text-sm text-muted-foreground">{message}</p>
             </div>
         </CardWrapper>
     )

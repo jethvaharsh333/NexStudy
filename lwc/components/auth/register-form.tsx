@@ -2,6 +2,7 @@
 
 import { useForm } from "react-hook-form";
 import { useState, useTransition } from "react";
+import toast from "react-hot-toast";
 import * as z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -9,7 +10,7 @@ import { RegisterSchema } from "@/schemas";
 import { Input } from "@/components/ui/input";
 
 import { CardWrapper } from "@/components/auth/card-wrapper";
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { FormError } from "@/components/form-error";
 import { FormSuccess } from "../form-success";
 import { register } from "@/actions/register";
@@ -36,13 +37,21 @@ export const RegisterForm = () => {
             register(values).then((data) => {
                 if (data.error) {
                     setError(data.error);
+                    toast.error(data.error);
                 } else {
                     setSuccess(data.success);
+                    if (data.success) {
+                        toast.success(data.success);
+                    }
                 }
+                form.reset();
             })
+            .catch(() => {
+                const message = "Something went wrong!";
+                setError(message);
+                toast.error(message);
+            });
         });
-
-        form.reset();
     }
 
     return (
@@ -65,7 +74,7 @@ export const RegisterForm = () => {
                                         <Input
                                             {...field}
                                             disabled={isPending}
-                                            placeholder="harsh jethva"
+                                            placeholder="Doom Stark"
                                         />
                                     </FormControl>
                                     <FormMessage className="text-xs" />
@@ -82,7 +91,7 @@ export const RegisterForm = () => {
                                         <Input
                                             {...field}
                                             disabled={isPending}
-                                            placeholder="harshjethva@example.com"
+                                            placeholder="doomstark@example.com"
                                             type="email"
                                         />
                                     </FormControl>
@@ -111,9 +120,9 @@ export const RegisterForm = () => {
                     </div>
                     <FormError message={error} />
                     <FormSuccess message={success} />
-                    <Button className="w-full" type="submit" disabled={isPending}>
+                    <SubmitButton className="w-full" type="submit" isPending={isPending}>
                         Create an account
-                    </Button>
+                    </SubmitButton>
                 </form>
             </Form>
         </CardWrapper>

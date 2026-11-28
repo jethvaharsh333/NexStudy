@@ -22,9 +22,6 @@ export async function GET(req:Request, res:Response){
                 id: queryParams.chapterId,
                 courseId: queryParams.courseId
             },
-            // include: {
-            //     muxData: true,
-            // },
         });
 
         return NextResponse.json(chapter, {status: 200});

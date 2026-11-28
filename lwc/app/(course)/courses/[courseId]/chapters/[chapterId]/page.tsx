@@ -1,6 +1,5 @@
 import { getChapter } from "@/actions/get-chapter";
 import { Banner } from "@/components/ui/banner";
-import { auth } from "@clerk/nextjs";
 import { redirect } from "next/navigation";
 import { VideoPlayer } from "./_components/video-player";
 import { CourseEnrollButton } from "./_components/course-enroll-button";
@@ -58,12 +57,10 @@ const ChapterIdPage = async({
                 <div className="p-4">
                     <VideoPlayer
                         chapterId={params.chapterId}
-                        title = {chapter.title}
-                        // videoUrl = {chapter.videoUrl!}
                         courseId={params.courseId}
                         nextChapterId={nextChapter?.id}
-                        playbackId={chapter.videoUrl!}
-                        isLocked = {isLocked}
+                        videoPublicId={chapter.videoUrl!}
+                        isLocked={isLocked}
                         completeOnEnd={completeOnEnd}
                     />
                 </div>

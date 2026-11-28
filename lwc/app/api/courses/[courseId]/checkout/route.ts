@@ -1,7 +1,6 @@
 import { currentUser, currentUserId } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { stripe } from "@/lib/stripe";
-// import { currentUser } from "@clerk/nextjs";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 
@@ -40,6 +39,28 @@ export async function POST(
 
         if(!course){
             return new NextResponse("Not found", { status: 404 });
+        }
+
+        // Free courses skip Stripe entirely, but still create a Purchase so
+        // progress tracking and "continue learning" work like paid courses.
+        if(course.price === 0){
+            await db.purchase.upsert({
+                where: {
+                    userId_courseId: {
+                        userId: user.id,
+                        courseId: course.id,
+                    }
+                },
+                update: {},
+                create: {
+                    userId: user.id,
+                    courseId: course.id,
+                },
+            });
+
+            return NextResponse.json({
+                url: `${process.env.NEXT_PUBLIC_APP_URL}/courses/${course.id}`,
+            });
         }
 
         const line_items: Stripe.Checkout.SessionCreateParams.LineItem[] = [

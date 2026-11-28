@@ -16,6 +16,7 @@ import {
     FormItem
 } from  "@/components/ui/form";
 import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { Input } from "@/components/ui/input";
 import Link from "next/link";
 import toast from "react-hot-toast";
@@ -85,9 +86,9 @@ const CreatePage = () => {
                                     Cancel
                                 </Button>
                             </Link>
-                            <Button type="submit" disabled={!isValid || isSubmitting}>
+                            <SubmitButton type="submit" isPending={isSubmitting} disabled={!isValid}>
                                 Continue
-                            </Button>
+                            </SubmitButton>
                         </div>
                     </form>
                 </Form>

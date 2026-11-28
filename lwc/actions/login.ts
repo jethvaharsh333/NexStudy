@@ -3,8 +3,8 @@
 import { LoginSchema } from "@/schemas";
 import * as z from "zod";
 import { signIn } from "@/auth";
-import { DEFAULT_LOGIN_REDIRECT } from "@/routes";
 import { AuthError } from "next-auth";
+import { DEFAULT_LOGIN_REDIRECT } from "@/routes";
 import { getUserByEmail } from "@/data/user";
 import { getTwoFactorTokenByEmail } from "@/data/two-factor-token";
 import { getTwoFactorConfirmationByUserId } from "@/data/two-factor-confirmation";
@@ -13,7 +13,6 @@ import { generateVerificationToken, generateTwofactorToken } from "@/lib/tokens"
 import { db } from "@/lib/db";
 
 export const login = async (values: z.infer<typeof LoginSchema>, callbackUrl?: string | null) => {
-    console.log("Login api .........")
     const validatedFields = LoginSchema.safeParse(values);
 
     if (!validatedFields.success) {
@@ -36,15 +35,13 @@ export const login = async (values: z.infer<typeof LoginSchema>, callbackUrl?: s
             verificationToken.token,
         )
 
+        // No redirectTo here: the user is not signed in yet.
         return { success:"Confirmation email sent!" }
     }
 
     if(existingUser.isTwoFactorEnabled && existingUser.email){
-        console.log("values: "+values);
-        console.log("existingUser.isTwoFactorEnabled && existingUser.email");
         if(code){
             const twoFactorToken = await getTwoFactorTokenByEmail(existingUser.email);
-            console.log("token from db : "+twoFactorToken?.token);
             if(!twoFactorToken){
                 return { error: "Invalid code!" };
             }
@@ -94,15 +91,32 @@ export const login = async (values: z.infer<typeof LoginSchema>, callbackUrl?: s
     }
 
     try {
-        await signIn("credentials", {
+        const result = await signIn("credentials", {
             email,
             password,
+            redirect: false,
+        });
+
+        if (result?.error) {
+            if (
+                result.error === "CredentialsSignin" ||
+                result.error === "CallbackRouteError"
+            ) {
+                return { error: "Invalid credentials!" };
+            }
+
+            return { error: "Something went wrong!" };
+        }
+
+        return {
+            success: "Logged in!",
             redirectTo: callbackUrl || DEFAULT_LOGIN_REDIRECT,
-        })
+        };
     } catch (error) {
         if (error instanceof AuthError) {
             switch (error.type) {
-                case ("CallbackRouteError" || "CredentialsSignin"):
+                case "CallbackRouteError":
+                case "CredentialsSignin":
                     return { error: "Invalid credentials!" }
                 default:
                     return { error: "Something went wrong!" }

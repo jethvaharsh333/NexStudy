@@ -1,14 +1,6 @@
-import {Mux} from "@mux/mux-node";
 import { db } from "@/lib/db";
 import { currentUserId } from "@/lib/auth";
 import { NextResponse } from "next/server";
-
-// const mux = new Mux({
-//     tokenId: process.env.MUX_TOKEN_ID!,
-//     tokenSecret: process.env.MUX_TOKEN_SECRET!
-// });
-
-
 
 export async function DELETE(
     req: Request,
@@ -28,8 +20,6 @@ export async function DELETE(
             }
         });
 
-        // console.log(ownCourse?.categoryId);
-        
         if(!ownCourse){
             return new NextResponse("Unauthorized", { status: 401 });
         }
@@ -44,31 +34,6 @@ export async function DELETE(
         if(!chapter){
             return new NextResponse("Not Found", { status: 404 });
         }
-
-        // if(chapter.videoUrl){
-
-        // }
-
-        // if(chapter.videoUrl){
-        //     // const existingMuxData = await db.muxData.findFirst({
-        //     //     where: {
-        //     //         chapterId: params.chapterId,
-        //     //     }
-        //     // });
-
-        //     // if(existingMuxData){
-        //     //     console.log(existingMuxData);
-        //     //     await mux.video.assets.delete(existingMuxData.assetId);
-        //     //     // await mux.delete(existingMuxData.assetId);
-        //     //     console.log(existingMuxData);
-        //     //     console.log("-----------------------------------------------------------------------")
-        //     //     await db.muxData.delete({
-        //     //         where: {
-        //     //             id: existingMuxData.id,
-        //     //         }
-        //     //     });
-        //     // }
-        // }
 
         const deletedChapter = await db.chapter.delete({
             where: {

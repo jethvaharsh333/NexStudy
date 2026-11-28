@@ -3,7 +3,7 @@
 import { ConfirmModal } from "@/components/modals/confirm-modal";
 import { Button } from "@/components/ui/button";
 import axios from "axios";
-import { Trash } from "lucide-react";
+import { Loader2, Trash } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
@@ -19,7 +19,8 @@ interface ChapterActionsProps{
 export const ChapterActions = ({chapterId, courseId, disabled, isPublished, onPublishedChange} : ChapterActionsProps) => {
     
     const router = useRouter();
-    const [isLoading, setIsLoading] = useState(false);
+    const [publishing, setPublishing] = useState(false);
+    const [deleting, setDeleting] = useState(false);
     const [published, setPublished] = useState(isPublished);
 
     useEffect(() => {
@@ -28,7 +29,7 @@ export const ChapterActions = ({chapterId, courseId, disabled, isPublished, onPu
 
     const onClick = async () => {
         try{
-            setIsLoading(true);
+            setPublishing(true);
             if(published){
                 await axios.patch(`/api/courses/${courseId}/chapters/${chapterId}/unpublish`);
                 toast.success("Chapter unpublished");
@@ -46,13 +47,13 @@ export const ChapterActions = ({chapterId, courseId, disabled, isPublished, onPu
             toast.error("Something went wrong");
         }
         finally{
-            setIsLoading(false);
+            setPublishing(false);
         }
     }
 
     const onDelete = async() => {
         try{
-            setIsLoading(true);
+            setDeleting(true);
             await axios.delete(`/api/courses/${courseId}/chapters/${chapterId}`);
             toast.success("Chapter deleted");
             router.refresh();
@@ -62,18 +63,23 @@ export const ChapterActions = ({chapterId, courseId, disabled, isPublished, onPu
             toast.error("Something went wrong");
         }
         finally{
-            setIsLoading(false);
+            setDeleting(false);
         }
     }
 
     return(
         <div className="flex items-center gap-x-2">
-            <Button onClick={onClick} disabled={disabled || isLoading} variant="outline" size="sm">
+            <Button onClick={onClick} disabled={disabled || publishing || deleting} variant="outline" size="sm">
+                {publishing && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 {published ? "Unpublish" : "Publish"}
             </Button>
             <ConfirmModal onConfirm={onDelete}>
-                <Button size="sm" disabled={isLoading}>
-                    <Trash className="h-4 w-4" />
+                <Button size="sm" disabled={publishing || deleting}>
+                    {deleting ? (
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                        <Trash className="h-4 w-4" />
+                    )}
                 </Button>
             </ConfirmModal>
         </div>

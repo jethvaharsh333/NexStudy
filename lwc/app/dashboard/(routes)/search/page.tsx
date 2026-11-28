@@ -3,7 +3,6 @@ import { db } from "@/lib/db";
 import { Categories } from "./_components/categories";
 import { SearchInput } from "@/components/search-input";
 import { getCourses } from "@/actions/get-courses";
-import { auth } from "@clerk/nextjs";
 import { redirect, useRouter } from "next/navigation";
 import { CoursesList } from "@/components/courses-list";
 import { currentUserId } from "@/lib/auth";

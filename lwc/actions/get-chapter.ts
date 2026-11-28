@@ -62,14 +62,6 @@ export const getChapter = async({
         }
 
         if(chapter.isFree || purchase){
-            // muxData = await db.muxData.findUnique({
-            //     where: {
-            //         chapterId: chapterId,
-            //     }
-            // });
-
-            // videoUrl = await 
-
             nextChapter = await db.chapter.findFirst({
                 where: {
                     courseId: courseId,

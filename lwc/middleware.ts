@@ -1,4 +1,3 @@
-// import { authMiddleware } from "@clerk/nextjs";
 // import { auth } from "./auth"
 import authConfig from "@/auth.config";
 import NextAuth from "next-auth";
@@ -12,8 +11,8 @@ import {
   courseViewPrefix,
   chapterViewPrefix
 } from "@/routes";
-import { nullable } from "zod";
- 
+
+
 // This example protects all routes including api/trpc routes
 // Please edit this to allow other routes to be public as needed.
 // See https://clerk.com/docs/references/nextjs/auth-middleware for more information about configuring your Middleware
@@ -21,7 +20,7 @@ import { nullable } from "zod";
 // export default authMiddleware({
 //   // debug: true
 //   // publicRoutes: ["/"],
-//   publicRoutes: ["/","/aboutus","/services","/contactus","/auth/login","/auth/register","/api/uploadthing", "/api/webhook"]
+//   publicRoutes: ["/","/aboutus","/services","/contactus","/auth/login","/auth/register","/api/webhook"]
 //   // debug: true
 // });
  

@@ -19,11 +19,7 @@ export async function PATCH(
                 userId: userId,
             },
             include: {
-                chapters: {
-                    // include: {
-                    //     muxData: true,
-                    // },
-                },
+                chapters: true,
             },
         });
 

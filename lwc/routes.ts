@@ -10,7 +10,6 @@ export const publicRoutes = [
     "/services",
     "/contactus",
     "/auth/new-verification",
-    "/api/uploadthing", 
     "/api/webhook",
     "/explore-courses",
     "/api/actions/get-categories",

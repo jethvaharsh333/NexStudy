@@ -52,12 +52,15 @@ export const getCourses = async({
         // console.log("courses: ",courses);
 
         if(!userId){
-            return courses;
+            return courses.map(({ purchases, ...course }) => ({
+                ...course,
+                progress: null,
+            }));
         }
 
         const coursesWithProgress: CoursesWithProgressWithCategory[] = await Promise.all(
-            courses.map(async course => {
-                if(course.purchases.length === 0){
+            courses.map(async ({ purchases, ...course }) => {
+                if(purchases.length === 0){
                     return {
                         ...course,
                         progress: null,

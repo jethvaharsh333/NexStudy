@@ -1,11 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { IconBadge } from "@/components/icon-badge";
 import { BookOpen } from "lucide-react";
 import { formatPrice } from "@/lib/format";
 import { CourseProgress } from "@/components/course-progress";
-import { Skeleton } from "./ui/skeleton";
-import { CldImage } from "next-cloudinary";
+import { CloudinaryImage } from "@/components/cloudinary-image";
 
 interface CoursecardProps{
     id: string;
@@ -39,7 +37,7 @@ export const CourseCard = ({
             <div className="group hover:shadow-sm transition overflow-hidden border rounded-lg p-3 h-full">
                 <div className="relative w-full aspect-video rounded-md overflow-hidden">
                     {/* <Image fill className="object-cover" alt={title} src={imageUrl} /> */}
-                    <CldImage className="object-cover" height={500} width={500} src={imageUrl} alt={title} />
+                    <CloudinaryImage className="object-cover" height={500} width={500} src={imageUrl} alt={title} />
                 </div>
                 <div className="flex flex-col pt-2">
                     <div className="text-lg md:text-base font-medium group-hover:text-sky-700 transition line-clamp-2">

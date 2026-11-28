@@ -2,6 +2,7 @@
 
 import { useForm } from "react-hook-form";
 import { useState, useTransition } from "react";
+import toast from "react-hot-toast";
 import * as z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {Form,FormControl,FormField,FormItem,FormLabel,FormMessage} from "@/components/ui/form";
@@ -9,7 +10,7 @@ import { ResetSchema } from "@/schemas";
 import { Input } from "@/components/ui/input";
 
 import { CardWrapper } from "@/components/auth/card-wrapper";
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { FormError } from "@/components/form-error";
 import { FormSuccess } from "../form-success";
 import { reset } from "@/actions/reset";
@@ -30,16 +31,24 @@ export const ResetForm = () => {
         setError("");
         setSuccess("");
 
-        // console.log(values);
-
         startTransition(() => {
             reset(values).then((data) => {
                 setError(data?.error);
-                setSuccess(data?.success);   
+                setSuccess(data?.success);
+                if (data?.error) {
+                    toast.error(data.error);
+                }
+                if (data?.success) {
+                    toast.success(data.success);
+                }
+                form.reset();
             })
+            .catch(() => {
+                const message = "Something went wrong!";
+                setError(message);
+                toast.error(message);
+            });
         });
-
-        form.reset();
     }
 
     return(
@@ -72,9 +81,9 @@ export const ResetForm = () => {
                     </div>
                     <FormError message={error} />
                     <FormSuccess message={success} />
-                    <Button className="w-full" type="submit" disabled={isPending}>
+                    <SubmitButton className="w-full" type="submit" isPending={isPending}>
                         Send reset email
-                    </Button>
+                    </SubmitButton>
                 </form>
             </Form>
         </CardWrapper>

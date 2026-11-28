@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle, XCircle } from "lucide-react";
+import { CheckCircle, Loader2, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import { useConfettiStore } from "@/hooks/use-confetti-store";
@@ -63,7 +63,11 @@ export const CourseProgressButton = ({
             className="w-full md:w-auto"
         >
             {isCompleted ? "Not Completed" : "Mark as complete"}
-            <Icon className="h-4 w-4 ml-2" />
+            {isLoading ? (
+                <Loader2 className="h-4 w-4 ml-2 animate-spin" />
+            ) : (
+                <Icon className="h-4 w-4 ml-2" />
+            )}
         </Button>
     )
 }

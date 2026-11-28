@@ -24,7 +24,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import Link from "next/link"
-import { PlusCircle } from "lucide-react"
+import { Loader2, PlusCircle } from "lucide-react"
 import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
@@ -80,9 +80,11 @@ export function DataTable<TData, TValue>({
                 />
                 <Link href="/dashboard/teacher/create" prefetch>
                     <Button onClick={handleNewCourseClick} disabled={newCourseloading} className={cn(loading? "opacity-50 cursor-not-allowed" : "")}>
-                        {newCourseloading ? <span className="loader" /> : ""}
-                        
-                        <PlusCircle className="h-4 w-4 mr-2" />
+                        {newCourseloading ? (
+                            <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                        ) : (
+                            <PlusCircle className="h-4 w-4 mr-2" />
+                        )}
                         New Course
                     </Button>
                 </Link>

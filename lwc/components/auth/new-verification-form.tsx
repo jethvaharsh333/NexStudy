@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import toast from "react-hot-toast";
 import { CardWrapper } from "@/components/auth/card-wrapper";
 import { BeatLoader } from "react-spinners";
 import { newVerification } from "@/actions/new-verification";
@@ -13,23 +14,39 @@ export const NewVerificationForm = () => {
     const [success, setSuccess] = useState<string|undefined>();
 
     const searchParams = useSearchParams();
-    const token = searchParams.get("token"); 
+    const token = searchParams.get("token");
+
+    // State updates are async, so state alone cannot stop Strict Mode's second
+    // effect run. Track the token we already started verifying with a ref.
+    const attemptedTokenRef = useRef<string | null>(null);
 
     const onSubmit = useCallback(() => {
-        if(success || error) return;
-        if(!token) {
+        if (!token) {
             setError("Missing Token!");
+            toast.error("Missing Token!");
             return;
         }
+
+        if (attemptedTokenRef.current === token) return;
+        attemptedTokenRef.current = token;
+
         newVerification(token)
             .then((data) => {
                 setSuccess(data.success);
                 setError(data.error);
+                if (data.success) {
+                    toast.success(data.success);
+                }
+                if (data.error) {
+                    toast.error(data.error);
+                }
             })
             .catch(() => {
-                setError("Something went wrong!");
+                const message = "Something went wrong!";
+                setError(message);
+                toast.error(message);
             });
-    }, [token, success, error]);
+    }, [token]);
 
     useEffect(() => {
         onSubmit();
