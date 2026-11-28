@@ -38,8 +38,8 @@ const CATEGORY_NAMES = [
 ];
 
 // Fixed IDs make the seed idempotent and give the two courses stable urls.
-const FREE_COURSE_ID = "seed-free-course";
-const PAID_COURSE_ID = "seed-paid-course";
+const FREE_COURSE_ID = "4zda4d6d-807t-4789-913a-k14ae4cb64j9";
+const PAID_COURSE_ID = "8uha8u9d-048h-5738-373b-f12ae7cb34u5";
 
 const resetCourses = async () => {
     // Delete children first: relationMode = "prisma" does not enforce

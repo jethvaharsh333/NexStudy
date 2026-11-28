@@ -8,8 +8,9 @@
     "start": "next start",
     "lint": "next lint",
     "db:reset": "node scripts/reset-db.ts",
-    "db:seed": "node scripts/seed.ts",
     "media:upload": "node scripts/upload-seed-media.ts",
+    "db:seed": "node scripts/seed.ts",
+    "keep:warm": "node scripts/keep-warm.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {
