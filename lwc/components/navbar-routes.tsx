@@ -27,38 +27,37 @@ const NavbarRoutes = () => {
             )}        
             <div className="flex items-center gap-x-2 lg:gap-x-5 ml-auto">
                 {userId ? (
-                    (isTeacherPage || isCoursePage) ? (
+                    isCoursePage ? (
+                        <Link href="/explore-courses">
+                            <Button size="sm" variant="ghost">
+                                <LogOut className="h-4 w-4 mr-2" />
+                                Exit
+                            </Button>
+                        </Link>
+                    ) : isTeacherPage ? (
                         <Link href="/dashboard">
-                            <Button 
-                                className="py-2 px-3 rounded-md flex gap-x-3 items-center border border-transparent hover:border-gray-200 bg-slate-100" 
-                                size="sm" 
+                            <Button
+                                className="py-2 px-3 rounded-md flex gap-x-3 items-center border border-transparent hover:border-gray-200 bg-slate-100"
+                                size="sm"
                                 variant="ghost"
-                            >                                
-                                <ArrowLeftRightIcon className="h-4 w-4"/>
+                            >
+                                <ArrowLeftRightIcon className="h-4 w-4" />
                                 Teacher Mode
                             </Button>
                         </Link>
                     ) : (
                         <Link href="/dashboard/teacher/courses">
-                            <Button 
-                                className="py-2 px-3 rounded-md flex gap-x-3 items-center border border-transparent hover:border-gray-200 bg-slate-100" 
-                                size="sm" 
+                            <Button
+                                className="py-2 px-3 rounded-md flex gap-x-3 items-center border border-transparent hover:border-gray-200 bg-slate-100"
+                                size="sm"
                                 variant="ghost"
-                            >                                
-                                <ArrowLeftRightIcon className="h-4 w-4"/>
+                            >
+                                <ArrowLeftRightIcon className="h-4 w-4" />
                                 Student Mode
                             </Button>
                         </Link>
                     )
-                ) : (
-                    <Link href="/explore-courses">
-                        <Button size="sm" variant="ghost"> 
-                            <LogOut className="h-4 w-4 mr-2"/>
-                            Exit
-                        </Button>
-                    </Link>
-                )}
-                
+                ) : null}
                 <UserButton/>
             </div>
         </>
